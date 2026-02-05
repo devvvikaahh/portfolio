@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Majlis | Premium Arabian Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --charcoal: #121212;
+            --sand: #F4F1EA;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--charcoal);
+            color: var(--sand);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F1D592 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+            transition: all 0.3s ease;
+        }
+
+        .bg-gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .glass-nav {
+            background: rgba(18, 18, 18, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(0deg, #121212 0%, rgba(18, 18, 18, 0.4) 100%);
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .menu-card:hover {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: var(--charcoal);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        #booking-modal {
+            display: none;
+            backdrop-filter: blur(15px);
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold gold-gradient tracking-widest">AL-MAJLIS</div>
+        <div class="hidden md:flex space-x-8 uppercase text-xs tracking-[0.2em] font-semibold">
+            <a href="#home" class="hover:text-[#D4AF37] transition-colors">Home</a>
+            <a href="#menu" class="hover:text-[#D4AF37] transition-colors">Menu</a>
+            <a href="#experience" class="hover:text-[#D4AF37] transition-colors">Experience</a>
+            <a href="#location" class="hover:text-[#D4AF37] transition-colors">Location</a>
+        </div>
+        <button onclick="toggleModal()" class="bg-gold-btn text-black px-6 py-2 rounded-full text-xs font-bold tracking-wider uppercase">Book a Table</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background "Video" or Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover scale-105" alt="Arabian Cuisine">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <span class="block text-[#D4AF37] text-sm tracking-[0.4em] uppercase mb-4 opacity-0 transition-all duration-1000 translate-y-4" id="hero-subtitle">The Art of Arabian Hospitality</span>
+            <h1 class="text-5xl md:text-8xl mb-8 leading-tight opacity-0 transition-all duration-1000 delay-300" id="hero-title">Experience the <br><span class="italic gold-gradient">Heritage of Flavor</span></h1>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6 opacity-0 transition-all duration-1000 delay-500" id="hero-actions">
+                <a href="#menu" class="border border-[#D4AF37] text-[#D4AF37] px-10 py-4 rounded-full hover:bg-[#D4AF37] hover:text-black transition-all">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section id="menu" class="py-24 px-6 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <h2 class="text-4xl md:text-6xl mb-4">The Culinary <span class="italic text-[#D4AF37]">Signature</span></h2>
+                    <p class="text-gray-400 max-w-md">Every dish is prepared using time-honored techniques, hand-picked spices, and the finest organic ingredients.</p>
+                </div>
+                <div class="mt-8 md:mt-0">
+                    <button class="text-[#D4AF37] border-b border-[#D4AF37] pb-1 text-sm tracking-widest uppercase">View Full Menu</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="menu-card p-6 rounded-2xl group">
+                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1544124499-58912cbddaad?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Lamb Mandi">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl">Traditional Lamb Mandi</h3>
+                        <span class="text-[#D4AF37]">$38</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Smoked for 8 hours in a traditional underground pit with Yemeni spices.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card p-6 rounded-2xl group">
+                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Mixed Grill">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl">Majlis Mixed Grill</h3>
+                        <span class="text-[#D4AF37]">$45</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">A selection of Shish Tawook, Lamb Kofta, and succulent Chops served over saffron rice.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card p-6 rounded-2xl group">
+                    <div class="overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c825a1?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Hummus">
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl">Truffle Hummus Trio</h3>
+                        <span class="text-[#D4AF37]">$18</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Classic, Beetroot, and Black Truffle infused hummus with warm stone-baked bread.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="relative py-32 flex flex-col md:flex-row items-center overflow-hidden">
+        <div class="w-full md:w-1/2 p-12 lg:p-24 order-2 md:order-1">
+            <h2 class="text-4xl md:text-6xl mb-8">The Private <br><span class="italic gold-gradient">Majlis Room</span></h2>
+            <p class="text-gray-400 mb-8 leading-relaxed">
+                For those seeking ultimate privacy and tradition, our private Majlis rooms offer authentic floor seating, hand-woven carpets, and a dedicated host. Perfect for family gatherings and business discussions.
+            </p>
+            <ul class="space-y-4 mb-10">
+                <li class="flex items-center space-x-3">
+                    <span class="w-1.5 h-1.5 bg-[#D4AF37] rounded-full"></span>
+                    <span class="text-sm tracking-wide">Up to 12 Guests</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <span class="w-1.5 h-1.5 bg-[#D4AF37] rounded-full"></span>
+                    <span class="text-sm tracking-wide">Traditional Floor Seating</span>
+                </li>
+                <li class="flex items-center space-x-3">
+                    <span class="w-1.5 h-1.5 bg-[#D4AF37] rounded-full"></span>
+                    <span class="text-sm tracking-wide">Private Concierge Service</span>
+                </li>
+            </ul>
+            <button onclick="toggleModal()" class="text-sm font-bold tracking-[0.2em] uppercase border-b-2 border-[#D4AF37] pb-2">Request Availability</button>
+        </div>
+        <div class="w-full md:w-1/2 h-[500px] md:h-[700px] order-1 md:order-2">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover rounded-l-[100px] md:rounded-l-[200px]" alt="Interior">
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="location" class="bg-black py-20 px-6 border-t border-white/5">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <div class="text-3xl font-bold gold-gradient tracking-widest mb-6">AL-MAJLIS</div>
+                <p class="text-gray-500 max-w-sm">Bringing the luxury of the Levant and the secrets of the Arabian Peninsula to your table.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold tracking-[0.3em] uppercase mb-6 text-[#D4AF37]">Location</h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    12 Gold Souk District<br>
+                    Luxury Wing, Level 2<br>
+                    Downtown Dubai, UAE
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold tracking-[0.3em] uppercase mb-6 text-[#D4AF37]">Hours</h4>
+                <p class="text-sm text-gray-400 leading-relaxed">
+                    Mon - Thu: 12pm - 11pm<br>
+                    Fri - Sun: 12pm - 1am
+                </p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between text-[10px] tracking-widest text-gray-600 uppercase">
+            <span>&copy; 2026 Al-Majlis Restaurant Group</span>
+            <div class="space-x-6 mt-4 md:mt-0">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Catering</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-6">
+        <div class="bg-[#1a1a1a] w-full max-w-lg rounded-3xl p-8 border border-[#D4AF37]/30 relative">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-500 hover:text-white">&times;</button>
+            <h2 class="text-3xl mb-6">Reservation</h2>
+            <form id="reservation-form" class="space-y-6">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2">Full Name</label>
+                    <input type="text" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-[#D4AF37]" placeholder="John Doe">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2">Date</label>
+                        <input type="date" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-[#D4AF37]">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest text-[#D4AF37] mb-2">Guests</label>
+                        <select class="w-full bg-white/5 border border-white/10 rounded-lg p-3 focus:outline-none focus:border-[#D4AF37]">
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>4 Guests</option>
+                            <option>6+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-gold-btn text-black font-bold py-4 rounded-xl uppercase tracking-[0.2em] text-sm">Confirm Request</button>
+            </form>
+            <div id="success-msg" class="hidden text-center py-8">
+                <div class="text-[#D4AF37] text-5xl mb-4">✓</div>
+                <p class="text-lg">Thank you. We will contact you shortly to confirm your table.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animations on Load
+        window.addEventListener('load', () => {
+            document.getElementById('hero-subtitle').style.opacity = '1';
+            document.getElementById('hero-subtitle').style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                document.getElementById('hero-title').style.opacity = '1';
+                document.getElementById('hero-title').style.transform = 'translateY(0)';
+            }, 300);
+
+            setTimeout(() => {
+                document.getElementById('hero-actions').style.opacity = '1';
+                document.getElementById('hero-actions').style.transform = 'translateY(0)';
+            }, 600);
+        });
+
+        // Booking Modal Logic
+        function toggleModal() {
+            const modal = document.getElementById('booking-modal');
+            const isVisible = modal.style.display === 'flex';
+            modal.style.display = isVisible ? 'none' : 'flex';
+            
+            // Reset form if opening
+            if (!isVisible) {
+                document.getElementById('reservation-form').classList.remove('hidden');
+                document.getElementById('success-msg').classList.add('hidden');
+            }
+        }
+
+        // Handle Reservation Form
+        document.getElementById('reservation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('reservation-form').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            
+            setTimeout(() => {
+                toggleModal();
+            }, 3000);
+        });
+
+        // Smooth Parallax-ish Effect on Scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImg = document.querySelector('#home img');
+            if (heroImg) {
+                heroImg.style.transform = `scale(1.05) translateY(${scrolled * 0.4}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
